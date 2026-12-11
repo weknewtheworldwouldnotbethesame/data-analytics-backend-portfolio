@@ -1,0 +1,26 @@
+Verified: December 11, 2026 (America/New_York)
+SDK: 10.0.302
+
+COMMAND: dotnet build OrderSyncPractice.csproj --nologo
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  OrderSyncPractice -> C:\Users\zerefjose\Desktop\data analytics backend portfolio\c#_2\bin\Debug\net10.0\OrderSyncPractice.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.05
+
+COMMAND: dotnet run --project OrderSyncPractice.csproj --no-build
+ORDER SYNC PRACTICE
+Order 1001 amount updated: 100.00 -> 110.00
+Order 1001: Synced; attempts=1
+Order 1002: Synced; attempts=1
+Order 1003: Failed: channel unavailable; attempts=3
+Order 1004: Rejected: invalid amount; attempts=0
+Processed: 4
+Synced total: 170.00
+
+PASS: output exactly matches all 8 expected lines.
+Covers success, unavailable channel, invalid amount, early exit, updated variables and totals.
