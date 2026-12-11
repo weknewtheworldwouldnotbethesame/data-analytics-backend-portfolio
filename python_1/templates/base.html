@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support Ticket Manager</title><link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}"></head>
+<body><main><header><p class="eyebrow">IT SUPPORT</p><h1>Support Ticket Manager</h1>
+{% if g.user %}<p>Signed in as {{ g.user.username }} · {{ g.user.user_type }}</p>
+<nav><a href="{{ url_for('index') }}">Your workspace</a>
+<form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Sign out</button></form></nav>{% endif %}</header>
+{% block content %}{% endblock %}</main></body></html>

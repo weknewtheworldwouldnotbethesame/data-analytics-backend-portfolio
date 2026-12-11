@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}<section>
+<p class="eyebrow">TICKET #{{ ticket.ticket_id }} · {{ ticket.status }}</p><h2>{{ ticket.title }}</h2>
+<p>{{ ticket.description }}</p><dl><dt>Created by</dt><dd>{{ ticket.client_name }}</dd><dt>Assigned to</dt><dd>{{ ticket.assigned_to }}</dd><dt>Created (UTC)</dt><dd>{{ ticket.created_date }}</dd></dl>
+<h3>Notes</h3><p>{{ ticket.notes or 'No notes yet.' }}</p>
+{% if g.user.user_type in ['worker', 'manager'] %}<form method="post" action="{{ url_for('update_ticket', ticket_id=ticket.ticket_id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Status<select name="status">{% for status in statuses %}<option{% if status == ticket.status %} selected{% endif %}>{{ status }}</option>{% endfor %}</select></label>
+<label>Note<input name="note" maxlength="1000" required></label><button>Save update</button></form>{% endif %}
+</section>{% endblock %}

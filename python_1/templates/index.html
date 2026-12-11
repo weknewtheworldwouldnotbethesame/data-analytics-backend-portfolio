@@ -1,0 +1,9 @@
+{% extends 'base.html' %}{% block content %}
+{% if g.user.user_type == 'client' %}<section><h2>Create a ticket</h2>
+<form method="post" action="{{ url_for('create_ticket') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<label>Title<input name="title" maxlength="120" required></label>
+<label>Description<textarea name="description" maxlength="2000" required></textarea></label>
+<p>Describe the issue without passwords or personal details. Use one paragraph.</p><button>Create ticket</button></form></section>{% endif %}
+<section><h2>{% if g.user.user_type == 'client' %}Your tickets{% else %}Team tickets{% endif %}</h2>
+{% for t in tickets %}<article><h3><a href="{{ url_for('ticket', ticket_id=t.ticket_id) }}">#{{ t.ticket_id }} · {{ t.title }}</a></h3><p>{{ t.status }} · {{ t.client_name }}</p></article>
+{% else %}<p>No tickets yet.</p>{% endfor %}</section>{% endblock %}

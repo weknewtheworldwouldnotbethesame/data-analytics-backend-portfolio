@@ -1,0 +1,36 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.5, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\zerefjose\Desktop\data analytics backend portfolio\python_1\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\zerefjose\Desktop\data analytics backend portfolio\python_1
+plugins: platformdirs-4.14.10
+collecting ... collected 19 items
+
+tests/test_security.py::test_positive_login_create_read_logout PASSED
+tests/test_security.py::test_passwords_are_salted_hashes PASSED
+tests/test_security.py::test_password_policy_rejects_weak_and_oversized[short] PASSED
+tests/test_security.py::test_password_policy_rejects_weak_and_oversized[               ] PASSED
+tests/test_security.py::test_password_policy_rejects_weak_and_oversized[bad2] PASSED
+tests/test_security.py::test_password_policy_rejects_weak_and_oversized[passwordpassword] PASSED
+tests/test_security.py::test_validation_boundaries PASSED
+tests/test_security.py::test_negative_sql_injection_and_generic_login PASSED
+tests/test_security.py::test_rate_limit_persists_and_expires PASSED
+tests/test_security.py::test_csrf_rejects_missing_and_tampered_tokens PASSED
+tests/test_security.py::test_negative_cross_user_access_and_role_changes PASSED
+tests/test_security.py::test_positive_worker_escalation_and_manager_resolution PASSED
+tests/test_security.py::test_stored_xss_is_encoded PASSED
+tests/test_security.py::test_safe_errors_and_headers PASSED
+tests/test_security.py::test_host_body_and_session_tampering PASSED
+tests/test_security.py::test_production_requires_secret_and_https PASSED
+tests/test_security.py::test_cli_login_create_logout PASSED
+tests/test_vulnerability_lab.py::test_lab_xss_before_and_after VULN-01 lab GET /preview -> 200; raw script in HTML: True
+Lab response: <h1><script>alert('LAB_ONLY')</script></h1>
+VULN-01 fixed GET /tickets/1 -> 200; raw script: False; encoded: True
+Fixed CSP: default-src 'self'; script-src 'none'; style-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+PASSED
+tests/test_vulnerability_lab.py::test_lab_broken_access_control_before_and_after VULN-02 lab unauthenticated GET /tickets/1 -> 200
+Lab response: {"description":"LAB_ONLY_PRIVATE_DATA","owner":"bob","ticket_id":1}
+VULN-02 fixed anonymous -> 302; other client -> 404; no private data
+PASSED
+
+- generated xml file: C:\Users\zerefjose\Desktop\data analytics backend portfolio\python_1\docs\evidence\tests.xml -
+============================= 19 passed in 11.23s =============================

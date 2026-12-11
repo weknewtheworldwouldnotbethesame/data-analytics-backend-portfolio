@@ -1,0 +1,25 @@
+Setup evidence collected 2026-12-11 (America/New_York)
+VS Code:
+1.150.0
+c1c08d4bc39acf595a956a93846b9cd257d466af
+x64
+Required installed extensions:
+gitguardian-secret-security.gitguardian@0.26.0
+ms-python.python@2026.14.0
+sonarsource.sonarlint-vscode@6.5.0
+Python:
+Python 3.14.5
+Git security config (repository local):
+protocol.file.allow user
+Ignore rules:
+python_1/.gitignore:5:.env	.env
+python_1/.gitignore:4:instance/	instance/session.key
+python_1/.gitignore:4:instance/	instance/tickets.sqlite3
+python_1/.gitignore:1:.venv/	.venv/pyvenv.cfg
+python_1/.gitignore:2:__pycache__/	__pycache__/security.pyc
+Explicit Git security values:
+core.protectNTFS=true
+transfer.fsckObjects=true
+fetch.fsckObjects=true
+receive.fsckObjects=true
+protocol.file.allow=user
